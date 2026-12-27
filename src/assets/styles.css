@@ -69,6 +69,8 @@ a:hover { text-decoration-thickness: 2px; }
 .site-header nav { display: flex; gap: 1.5rem; }
 .home { font-weight: 700; }
 
+.stage { position: relative; }
+
 .hero { padding-block: clamp(3rem, 9vw, 7rem) clamp(2rem, 4vw, 3.5rem); }
 .hero h1 {
   font-size: clamp(3rem, 20vw, 19rem);
@@ -76,16 +78,146 @@ a:hover { text-decoration-thickness: 2px; }
   line-height: 0.82;
   letter-spacing: -0.02em;
 }
-.hero h1 span { display: block; }
-.hero-text {
+.hero h1 > span { display: block; }
+.lead { font-weight: 700; }
+.flood { display: none; }
+
+.builds { background: var(--on-marigold); color: #fff; }
+.builds .stage { padding: clamp(4rem, 12vw, 10rem) var(--gutter); }
+.builds h2 { font-size: clamp(2.75rem, 14vw, 15rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.02em; }
+
+.projects { padding: clamp(3rem, 7vw, 6rem) 0; overflow: hidden; }
+.projects h2 { padding-inline: var(--gutter); }
+.projects h2, .skills h2 { font-size: clamp(2.5rem, 8vw, 7rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.025em; }
+.track { display: flex; gap: 1.25rem; margin-top: 2rem; padding: 0 var(--gutter) 1rem; overflow-x: auto; scroll-snap-type: x proximity; }
+.card {
+  --card: #ff8a66;
+  flex: none;
   display: grid;
-  gap: 0.5rem 2rem;
-  margin-top: clamp(2.5rem, 6vw, 5rem);
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-  line-height: 1.4;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1.5rem;
+  width: min(78vw, 31rem);
+  height: min(60vh, 36rem);
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  border-radius: 2.5rem;
+  background: var(--card);
+  color: var(--on-marigold);
+  text-decoration: none;
+  scroll-snap-align: center;
 }
-.hero-text p { max-width: 34ch; }
-.role { font-weight: 700; }
+.card:nth-of-type(3n + 2) { --card: #8fe3b6; }
+.card:nth-of-type(3n) { --card: #c8adff; }
+.card h3 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.controls { display: flex; justify-content: center; gap: 0.75rem; }
+.controls[hidden] { display: none; }
+.controls button, .pause {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--marigold);
+  color: var(--on-marigold);
+  cursor: pointer;
+}
+.controls svg, .pause svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.visual { display: block; width: 100%; height: 100%; min-height: 0; }
+[data-visual="ship"] { overflow: visible; }
+.card { overflow: hidden; }
+.visual .line, .visual .flap, .visual .ring { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
+.visual .flap { stroke-width: 7; }
+.visual .ring { stroke-width: 14; }
+.visual .solid { fill: currentColor; }
+.visual .sheet { fill: #fff; stroke: currentColor; stroke-width: 3; }
+.visual .lamp { fill: var(--card); stroke: currentColor; stroke-width: 3; }
+.visual .lamp.on { fill: #fff; }
+.visual text { fill: currentColor; font-size: 15px; font-weight: 700; text-anchor: middle; }
+.visual .label { fill: var(--card); font-size: 28px; font-weight: 800; }
+
+.skills { padding: clamp(3rem, 7vw, 6rem) var(--gutter); }
+.skills h2 { font-size: clamp(2.5rem, 8vw, 7rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.025em; }
+.skills ul { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.skills li {
+  padding: 0.3em 0.65em 0.35em;
+  border-radius: 99rem;
+  background: var(--marigold);
+  color: var(--on-marigold);
+  font-size: clamp(2rem, 8.5vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.skills li:nth-child(4n + 2) { background: #ff8a66; }
+.skills li:nth-child(4n + 3) { background: #8fe3b6; }
+.skills li:nth-child(4n) { background: #c8adff; }
+
+.finale { background: var(--marigold); color: var(--on-marigold); padding: clamp(4rem, 10vw, 8rem) var(--gutter); }
+.finale a {
+  display: block;
+  width: fit-content;
+  color: inherit;
+  text-decoration: none;
+  font-size: clamp(4rem, 23vw, 24rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+}
+.finale a > span { display: block; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Scroll scenes. motion.js adds .motion unless the visitor asked for reduced motion. */
+.letter { display: inline-block; white-space: pre; }
+
+.motion .site-header:has(+ main > .hero) { position: absolute; inset: 0 0 auto; z-index: 2; background: none; color: var(--on-marigold); }
+/* The next scene is already pinned underneath when the zoom finishes and the hero hides. */
+.motion .hero { position: relative; z-index: 1; height: 260vh; height: 260svh; padding: 0; }
+.motion .builds { height: 320vh; height: 320svh; margin-top: -120vh; margin-top: -120svh; }
+.motion .hero .stage, .motion .builds .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 var(--gutter);
+}
+canvas { display: none; }
+.motion canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.motion .hero h1, .motion .builds h2 { position: relative; width: fit-content; }
+.motion .flood { display: block; position: absolute; inset: 0; background: var(--on-marigold); opacity: 0; pointer-events: none; }
+
+.motion .builds .stage { justify-content: flex-end; padding-bottom: 7vh; background: var(--on-marigold); transition: background-color 0.9s; }
+.motion .builds .stage[data-word="1"] { background: #0b3f3a; }
+.motion .builds .stage[data-word="2"] { background: #5c1238; }
+.swap { display: grid; clip-path: inset(0 -1em -0.2em); }
+.swap > span { grid-area: 1 / 1; white-space: nowrap; }
+
+.motion .projects { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
+.motion .track { position: relative; display: grid; place-items: center; margin: 0; padding: 0; overflow: visible; perspective: 1400px; touch-action: pan-y; cursor: grab; user-select: none; }
+.motion .track:active { cursor: grabbing; }
+.motion .card { grid-area: 1 / 1; }
+
+.motion .site-footer { padding-right: 5rem; }
+.pause { position: fixed; right: 1rem; bottom: 1rem; z-index: 5; width: 2.75rem; height: 2.75rem; background: #fff; box-shadow: 0 0 0 2px var(--on-marigold); }
+.pause svg { width: 1.125rem; }
+
+.motion .skills { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.motion .skills.live ul { margin: 0; }
+.motion .skills.live li { position: absolute; left: 0; top: 0; cursor: grab; user-select: none; touch-action: pan-y; }
+.motion .skills.live li:active { cursor: grabbing; }
+
+.motion .finale { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
 
 .band { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(1.25rem, 2.5vw, 2rem); }
 .band h1 {
@@ -101,19 +233,19 @@ a:hover { text-decoration-thickness: 2px; }
 .prose p { max-width: 58ch; font-size: 1.25rem; }
 .prose p + p { margin-top: 1.25em; }
 
-.row, .project, .job, .skills > div, .contact > div {
+.project, .job, .contact > div {
   display: grid;
   gap: 0.5rem 2rem;
   padding-block: 1.5rem;
   border-top: 1px solid var(--line);
 }
-.row h3, .project h2 {
+.project h2 {
   font-size: clamp(1.75rem, 4vw, 3rem);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
-.row p, .project p, .job p { max-width: 58ch; }
+.project p, .job p { max-width: 58ch; }
 .project { padding-block: 2.5rem; }
 .project:first-child { border-top: 0; padding-top: 0; }
 .project p + p { margin-top: 0.75rem; }
@@ -124,7 +256,7 @@ dt { font-weight: 700; }
 .contact dd { font-size: clamp(1.25rem, 3vw, 2rem); line-height: 1.25; overflow-wrap: anywhere; }
 
 @media (min-width: 50rem) {
-  .hero-text, .row, .project, .job, .skills > div, .contact > div { grid-template-columns: 1fr 1fr; }
+  .hero-text, .project, .job, .contact > div { grid-template-columns: 1fr 1fr; }
 }
 
 /* Text that still needs replacing in src/site.json. */

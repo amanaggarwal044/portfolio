@@ -1,0 +1,7 @@
+<svg class="visual" data-visual="rings" viewBox="50 0 300 300" aria-hidden="true">
+  <circle class="ring" data-part="ring" cx="200" cy="150" r="30" stroke-dasharray="56.5 188.5"/>
+  <circle class="ring" data-part="ring" cx="200" cy="150" r="58" stroke-dasharray="153.1 364.4"/>
+  <circle class="ring" data-part="ring" cx="200" cy="150" r="86" stroke-dasharray="291.8 540.4"/>
+  <circle class="ring" data-part="ring" cx="200" cy="150" r="114" stroke-dasharray="472.7 716.3"/>
+  <circle class="ring" data-part="ring" cx="200" cy="150" r="142" stroke-dasharray="695.9 892.2"/>
+</svg>

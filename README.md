@@ -1,12 +1,18 @@
 # Portfolio
 
-Aman Aggarwal's portfolio: plain HTML and CSS pages, built into `dist/` by a small Node.js script with no dependencies, served by nginx in Docker, and deployed to an AWS instance by GitHub Actions.
+Aman Aggarwal's portfolio: animated HTML, CSS and JavaScript pages, built into `dist/` by a small Node.js script with no dependencies, served by nginx in Docker, and deployed to an AWS instance by GitHub Actions.
 
 ## Edit the content
 
 Your text, projects and links are in [`src/site.json`](src/site.json). Replace every value that starts with `TODO:`. Until you do, it shows on the page with a dashed outline, and `npm run build` lists what is left.
 
-The pages are in `src/pages/` and the styles are in `src/assets/styles.css`.
+In the same file:
+
+- `builds` holds the words that swap in the "I build ..." headline. Each `shape` is `window`, `container`, `chain` or `blobs`.
+- `projects` fills the carousel. Each `visual` is the name of a drawing in `src/visuals/`: `ship`, `rings` or `dots`.
+- `skills` are the pills visitors can throw around.
+
+The pages are in `src/pages/` and the styles are in `src/assets/styles.css`. The scroll scenes are in `src/assets/motion.js`, and the 3D object is in `src/assets/shapes.js`. Visitors who ask their device for reduced motion get a still version, and everyone gets a pause button.
 
 ## Run it
 

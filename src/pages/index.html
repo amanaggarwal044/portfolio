@@ -1,22 +1,37 @@
 <!-- title:  -->
-<section class="hero">
-  <h1>{{nameLines}}</h1>
-  <div class="hero-text">
-    <p class="role">{{role}}</p>
-    <p>{{intro}}</p>
+<section class="hero" data-scene="hero">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <h1 data-letters>{{nameLines}}</h1>
+    <div class="flood"></div>
   </div>
 </section>
 
-<section class="section">
+<section class="builds" data-scene="builds">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <h2>I build <span class="words">{{builds}}</span></h2>
+  </div>
+</section>
+
+<section class="projects" data-scene="carousel" aria-label="Projects">
   <h2>Projects</h2>
-  <div class="rows">
-{{projectRows}}
+  <div class="track">
+{{projectCards}}
+  </div>
+  <div class="controls" hidden>
+    <button type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+    <button type="button" data-step="1" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
   </div>
 </section>
 
-<section class="section">
+<section class="skills" data-scene="skills">
   <h2>Skills</h2>
-  <dl class="skills">
+  <ul>
 {{skills}}
-  </dl>
+  </ul>
+</section>
+
+<section class="finale" data-scene="finale">
+  <a href="/contact/" data-letters><span>Get in</span> <span>touch</span></a>
 </section>

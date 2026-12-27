@@ -2,19 +2,43 @@
   "name": "Aman Aggarwal",
   "role": "TODO: Your role",
   "intro": "TODO: One or two sentences on what you build and who you build it for.",
+  "builds": [
+    {
+      "word": "websites",
+      "shape": "window"
+    },
+    {
+      "word": "containers",
+      "shape": "container"
+    },
+    {
+      "word": "pipelines",
+      "shape": "chain"
+    }
+  ],
   "bio": [
     "TODO: How you got into this work and what you do now.",
     "TODO: What you care about, and what you want to work on next."
   ],
   "email": "TODO: Your public email",
   "links": [
-    { "label": "GitHub", "url": "https://github.com/amanaggarwal044" },
-    { "label": "LinkedIn", "url": "TODO: Your LinkedIn address" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/amanaggarwal044"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "TODO: Your LinkedIn address"
+    }
   ],
   "skills": [
-    { "group": "Languages", "items": "TODO: Languages you use" },
-    { "group": "Frameworks", "items": "TODO: Frameworks and libraries" },
-    { "group": "Tools", "items": "TODO: Databases, cloud and tooling" }
+    "Node.js",
+    "HTML",
+    "CSS",
+    "Docker",
+    "GitHub Actions",
+    "AWS",
+    "Git"
   ],
   "experience": [
     {
@@ -27,24 +51,27 @@
   "projects": [
     {
       "title": "This website",
-      "summary": "A static portfolio with its own small Node.js build, packaged as a Docker image and deployed to AWS.",
-      "details": "The pages are plain HTML and CSS. A build script with no dependencies turns them into static files, nginx serves them from a container, and GitHub Actions ships every push to main.",
-      "tech": "Node.js, HTML, CSS, Docker, GitHub Actions",
-      "url": "https://github.com/amanaggarwal044/portfolio"
+      "summary": "An animated portfolio with its own small Node.js build, packaged as a Docker image and deployed to AWS.",
+      "details": "The pages are HTML, CSS and JavaScript, with a 3D object drawn in WebGL and a small physics engine for the skills. A build script turns them into static files, nginx serves them from a container, and GitHub Actions ships every push to main.",
+      "tech": "JavaScript, WebGL, Node.js, Docker, GitHub Actions",
+      "url": "https://github.com/amanaggarwal044/portfolio",
+      "visual": "ship"
     },
     {
       "title": "TODO: Second project",
       "summary": "TODO: What it does, in one sentence.",
       "details": "TODO: The problem, what you built, and the result.",
       "tech": "TODO: Tech used",
-      "url": ""
+      "url": "",
+      "visual": "rings"
     },
     {
       "title": "TODO: Third project",
       "summary": "TODO: What it does, in one sentence.",
       "details": "TODO: The problem, what you built, and the result.",
       "tech": "TODO: Tech used",
-      "url": ""
+      "url": "",
+      "visual": "dots"
     }
   ]
 }

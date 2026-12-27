@@ -23,7 +23,7 @@ function findTodos(value, key = 'site') {
   return Object.entries(value).flatMap(([k, v]) => findTodos(v, `${key}.${k}`));
 }
 
-function fragments(site) {
+function fragments(site, visuals) {
   const contact = [
     { label: 'Email', html: isTodo(site.email) ? text(site.email) : link(`mailto:${site.email}`, site.email) },
     ...site.links.map(({ label, url }) => ({
@@ -37,9 +37,17 @@ function fragments(site) {
     nameLines: site.name.split(' ').map((word) => `<span>${escape(word)}</span>`).join(' '),
     role: text(site.role),
     intro: text(site.intro),
+    builds: site.builds
+      .map(({ word, shape }) => `<span data-shape="${escape(shape)}">${escape(word)}</span>`)
+      .join('<span class="comma">, </span>'),
     bio: site.bio.map((p) => `<p>${text(p)}</p>`).join('\n'),
-    projectRows: site.projects
-      .map((p) => `<article class="row"><h3>${text(p.title)}</h3><p>${text(p.summary)}</p></article>`)
+    projectCards: site.projects
+      .map(
+        (p) => `<a class="card" href="/projects/" draggable="false">
+  <h3>${text(p.title)}</h3>
+  ${visuals[p.visual] ?? ''}
+</a>`,
+      )
       .join('\n'),
     projectDetails: site.projects
       .map(
@@ -53,9 +61,7 @@ function fragments(site) {
 </article>`,
       )
       .join('\n'),
-    skills: site.skills
-      .map((s) => `<div><dt>${escape(s.group)}</dt><dd>${text(s.items)}</dd></div>`)
-      .join('\n'),
+    skills: site.skills.map((s) => `<li>${text(s)}</li>`).join('\n'),
     experience: site.experience
       .map(
         (job) => `<article class="job">
@@ -78,15 +84,21 @@ function fill(template, values) {
 export async function build({ src = path.join(root, 'src'), out = path.join(root, 'dist') } = {}) {
   const read = (file) => readFile(path.join(src, file), 'utf8');
   const site = JSON.parse(await read('site.json'));
-  const [header, footer, css] = await Promise.all([
+  const [header, footer, ...versioned] = await Promise.all([
     read('partials/header.html'),
     read('partials/footer.html'),
     read('assets/styles.css'),
+    read('assets/motion.js'),
+    read('assets/shapes.js'),
   ]);
+  const visuals = {};
+  for (const file of await readdir(path.join(src, 'visuals'))) {
+    visuals[path.basename(file, '.svg')] = await read(`visuals/${file}`);
+  }
   const shared = {
-    ...fragments(site),
+    ...fragments(site, visuals),
     year: String(new Date().getFullYear()),
-    cssVersion: createHash('sha256').update(css).digest('hex').slice(0, 10),
+    assetVersion: createHash('sha256').update(versioned.join('')).digest('hex').slice(0, 10),
     pageDescription: escape(isTodo(site.intro) ? `${site.name}'s portfolio` : site.intro),
   };
 

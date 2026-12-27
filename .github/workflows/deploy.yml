@@ -1,0 +1,102 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      can_deploy: ${{ steps.config.outputs.can_deploy }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm run build
+      - run: docker build -t portfolio:test .
+
+      - name: Check that the AWS secrets are set
+        id: config
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USERNAME: ${{ secrets.EC2_USERNAME }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          if [[ -n $EC2_HOST && -n $EC2_USERNAME && -n $EC2_SSH_KEY ]]; then
+            echo "can_deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "can_deploy=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Not deploying: add the EC2_HOST, EC2_USERNAME and EC2_SSH_KEY secrets first."
+          fi
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.build.outputs.can_deploy == 'true'
+    runs-on: ubuntu-latest
+    concurrency: deploy
+    env:
+      # Optional repository variables, with defaults.
+      HOST_PORT: ${{ vars.HOST_PORT || '80' }}
+      EC2_SSH_PORT: ${{ vars.EC2_SSH_PORT || '22' }}
+      IMAGE: portfolio:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up SSH
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USERNAME: ${{ secrets.EC2_USERNAME }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$EC2_SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key)
+          cat > ~/.ssh/config <<EOF
+          Host instance
+            HostName $EC2_HOST
+            User $EC2_USERNAME
+            Port $EC2_SSH_PORT
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            BatchMode yes
+            ConnectTimeout 20
+            ServerAliveInterval 15
+            StrictHostKeyChecking accept-new
+          EOF
+
+      - name: Check the instance
+        id: instance
+        run: |
+          arch=$(ssh instance uname -m)
+          case $arch in
+            x86_64) platform=linux/amd64 ;;
+            aarch64) platform=linux/arm64 ;;
+            *) echo "::error::Unsupported instance architecture: $arch"; exit 1 ;;
+          esac
+          echo "platform=$platform" >> "$GITHUB_OUTPUT"
+          ssh instance 'docker info >/dev/null 2>&1 || sudo -n docker info >/dev/null 2>&1' || {
+            echo "::error::Docker is not running on the instance. See 'Prepare the instance' in the README."
+            exit 1
+          }
+
+      - name: Build the image
+        run: docker build --platform "${{ steps.instance.outputs.platform }}" -t "$IMAGE" .
+
+      - name: Copy the image to the instance
+        run: |
+          set -o pipefail
+          docker save "$IMAGE" | gzip | ssh instance 'if docker info >/dev/null 2>&1; then docker load; else sudo -n docker load; fi'
+
+      - name: Start the new version
+        run: ssh instance bash -s -- "$IMAGE" "$HOST_PORT" < deploy/remote.sh
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

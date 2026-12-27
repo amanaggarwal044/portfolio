@@ -1,0 +1,148 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --marigold: #f6b21b;
+  --on-marigold: #2b1233;
+  --bg: #fff;
+  --text: #2b1233;
+  --muted: #6b5673;
+  --line: #ddd3e0;
+  --link: #7a1f8f;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d0c23;
+    --text: #f5ecf7;
+    --muted: #b9a5c0;
+    --line: #46304e;
+    --link: #f6b21b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.125rem/1.55 "Bricolage Grotesque", system-ui, sans-serif;
+  font-optical-sizing: auto;
+}
+
+main { flex: 1; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
+a { color: var(--link); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 1; padding: 0.5rem 1rem; background: var(--bg); }
+
+/* The header and the first section of each page share one marigold field. */
+.site-header, .hero, .band {
+  background: var(--marigold);
+  color: var(--on-marigold);
+  padding-inline: var(--gutter);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1.25rem;
+}
+.site-header a { color: inherit; text-decoration: none; padding-block: 0.375rem; }
+.site-header a:hover, .site-header [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+.site-header nav { display: flex; gap: 1.5rem; }
+.home { font-weight: 700; }
+
+.hero { padding-block: clamp(3rem, 9vw, 7rem) clamp(2rem, 4vw, 3.5rem); }
+.hero h1 {
+  font-size: clamp(3rem, 20vw, 19rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+}
+.hero h1 span { display: block; }
+.hero-text {
+  display: grid;
+  gap: 0.5rem 2rem;
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.4;
+}
+.hero-text p { max-width: 34ch; }
+.role { font-weight: 700; }
+
+.band { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(1.25rem, 2.5vw, 2rem); }
+.band h1 {
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+}
+
+.section { padding: clamp(3rem, 7vw, 6rem) var(--gutter) 0; }
+.section:last-child { padding-bottom: clamp(3rem, 7vw, 6rem); }
+.section > h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1.25rem; }
+.prose p { max-width: 58ch; font-size: 1.25rem; }
+.prose p + p { margin-top: 1.25em; }
+
+.row, .project, .job, .skills > div, .contact > div {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.row h3, .project h2 {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.row p, .project p, .job p { max-width: 58ch; }
+.project { padding-block: 2.5rem; }
+.project:first-child { border-top: 0; padding-top: 0; }
+.project p + p { margin-top: 0.75rem; }
+.job h3 { font-size: 1.25rem; line-height: 1.3; }
+.muted { color: var(--muted); }
+
+dt { font-weight: 700; }
+.contact dd { font-size: clamp(1.25rem, 3vw, 2rem); line-height: 1.25; overflow-wrap: anywhere; }
+
+@media (min-width: 50rem) {
+  .hero-text, .row, .project, .job, .skills > div, .contact > div { grid-template-columns: 1fr 1fr; }
+}
+
+/* Text that still needs replacing in src/site.json. */
+.todo {
+  background: none;
+  color: inherit;
+  border: 2px dashed currentColor;
+  border-radius: 0.2em;
+  padding: 0 0.25em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem var(--gutter);
+  border-top: 1px solid var(--line);
+}
